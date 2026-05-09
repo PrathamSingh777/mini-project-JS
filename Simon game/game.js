@@ -1,8 +1,10 @@
 let game = [];
 let usrr = [];
+
 let bttn = ["one", "two", "three", "four"];
 let started = false;
 let level = 0;
+
 let h2 = document.querySelector("h2");
 let h4 = document.querySelector("h4");
 
@@ -11,7 +13,9 @@ disableButtons();
 
 document.addEventListener("keypress", function () {
     if (!started) {
+        resetGame();
         started = true;
+        h2.innerText = "Game Started!";
         levelup();
     }
 });
@@ -24,7 +28,6 @@ function flashButton(colorClass) {
     }, 300);
 }
 
-// FIX: Play the ENTIRE sequence, not just the new button
 function levelup() {
     usrr = [];
     level++;
@@ -35,16 +38,15 @@ function levelup() {
     let randColor = bttn[randIndex];
     game.push(randColor);
 
-    disableButtons(); // prevent clicking while sequence plays
+    disableButtons();
 
     game.forEach(function (color, index) {
         setTimeout(function () {
             flashButton(color);
-            // Re-enable buttons after last flash finishes
             if (index === game.length - 1) {
                 setTimeout(enableButtons, 500);
             }
-        }, (index + 1) * 700); // 700ms gap between each flash
+        }, (index + 1) * 700);
     });
 
     console.log("Game pattern:", game);
@@ -71,19 +73,23 @@ function userFlash(colorClass) {
 }
 
 function handleUserClick() {
-    let clickedColor = this.classList[1]; // 'one', 'two', etc.
+    if (!started) return;
+
+    let clickedColor = this.classList[1];
     usrr.push(clickedColor);
     userFlash(clickedColor);
+
     checkAnswer(usrr.length - 1);
 }
 
 function checkAnswer(currentIndex) {
     if (usrr[currentIndex] === game[currentIndex]) {
         if (usrr.length === game.length) {
+            h4.innerText = "Success! Next level loading...";
             setTimeout(levelup, 1000);
         }
     } else {
-        h2.innerText = "Game Over! Press any key to restart.";
+        h2.innerText = `Game Over! Your Score: ${level - 1}. Press any key to restart.`;
         document.body.style.backgroundColor = "red";
         setTimeout(function () {
             document.body.style.backgroundColor = "white";
@@ -98,10 +104,10 @@ function resetGame() {
     usrr = [];
     started = false;
     level = 0;
-    disableButtons(); // disable again until next keypress
+    document.body.style.backgroundColor = "white";
+    disableButtons();
 }
 
-// Attach click listeners to all buttons
 let allbtns = document.querySelectorAll(".btn");
 for (let btn of allbtns) {
     btn.addEventListener("click", handleUserClick);

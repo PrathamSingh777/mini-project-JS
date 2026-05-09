@@ -1,67 +1,60 @@
- body{
+
+body{
     text-align: center;
+    background-color: white; 
  }
 
 #btncontainer{
-    /* border: 2px solid black; */
-    margin: auto;
+    margin: 50px auto; 
     height: 350px;
     width: 350px;
     display: flex;
     justify-content:center;
+    align-items: center; 
     flex-wrap: wrap;
+    gap: 10px; 
 }
 
-
-
- .one{
-    margin: auto;
+/* Combined styles for all buttons for better structure */
+.btn {
     height: 150px;
-    width:150px;
-border: 2px solid black;
-border-radius: 20%;
-background-color: skyblue;
+    width: 150px;
+    border: 2px solid black;
+    border-radius: 20%;
+    
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+.one{
+    background-color: skyblue;
  }
 
-
-
- .two{
-   margin: auto;
-   height: 150px;
-   width:150px;
-border: 2px solid black;
-border-radius: 20%;
-background-color: pink;
+.two{
+   background-color: pink;
 }
 
-
 .three {
-   margin: auto;
-   height: 150px;
-   width:150px;
-border: 2px solid black;
-border-radius: 20%;
-background-color: red;
+   background-color: red;
 }
 
 .four{
-   margin: auto;
-   height: 150px;
-   width:150px;
-border: 2px solid black;
-border-radius: 20%;
-background-color: yellowgreen;
+   background-color: yellowgreen;
 }
 
- .flash{
-   background-color: white;
-}
 
+
+.flash{
+  
+   background-color: white !important; 
+}
 
 .user{
-   background-color: indigo;
+   
+   background-color: indigo !important; 
 }
-
-
-
- 
