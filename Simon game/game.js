@@ -1,12 +1,13 @@
 let game = [];
 let usrr = [];
-
 let bttn = ["one", "two", "three", "four"];
 let started = false;
 let level = 0;
-
 let h2 = document.querySelector("h2");
 let h4 = document.querySelector("h4");
+
+// Buttons disabled at start until keypress
+disableButtons();
 
 document.addEventListener("keypress", function () {
     if (!started) {
@@ -23,6 +24,7 @@ function flashButton(colorClass) {
     }, 300);
 }
 
+// FIX: Play the ENTIRE sequence, not just the new button
 function levelup() {
     usrr = [];
     level++;
@@ -33,8 +35,31 @@ function levelup() {
     let randColor = bttn[randIndex];
     game.push(randColor);
 
-    flashButton(randColor);
+    disableButtons(); // prevent clicking while sequence plays
+
+    game.forEach(function (color, index) {
+        setTimeout(function () {
+            flashButton(color);
+            // Re-enable buttons after last flash finishes
+            if (index === game.length - 1) {
+                setTimeout(enableButtons, 500);
+            }
+        }, (index + 1) * 700); // 700ms gap between each flash
+    });
+
     console.log("Game pattern:", game);
+}
+
+function disableButtons() {
+    document.querySelectorAll(".btn").forEach(btn => {
+        btn.style.pointerEvents = "none";
+    });
+}
+
+function enableButtons() {
+    document.querySelectorAll(".btn").forEach(btn => {
+        btn.style.pointerEvents = "auto";
+    });
 }
 
 function userFlash(colorClass) {
@@ -49,7 +74,6 @@ function handleUserClick() {
     let clickedColor = this.classList[1]; // 'one', 'two', etc.
     usrr.push(clickedColor);
     userFlash(clickedColor);
-
     checkAnswer(usrr.length - 1);
 }
 
@@ -74,9 +98,10 @@ function resetGame() {
     usrr = [];
     started = false;
     level = 0;
+    disableButtons(); // disable again until next keypress
 }
 
-// Attach event listeners to all buttons
+// Attach click listeners to all buttons
 let allbtns = document.querySelectorAll(".btn");
 for (let btn of allbtns) {
     btn.addEventListener("click", handleUserClick);
